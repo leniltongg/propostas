@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GR Auto Peças | Paulo Afonso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--am:#F6C400;--am-claro:#FFF6CF;--az:#241A52;--az-esc:#150F33;--texto:#1D1B2E;--cinza:#5F5C72;--fundo:#F7F6FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.aviso{background:#000;color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(36,26,82,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.marca{display:flex;align-items:center;gap:12px;font-family:'Sora',sans-serif;font-weight:800;color:var(--az);font-size:19px;line-height:1.05}
+.marca small{display:block;font-family:'Inter';font-weight:600;font-size:11px;letter-spacing:2.5px;color:var(--cinza)}
+.marca svg{width:46px;height:46px;flex:none}
+.menu{display:flex;gap:28px;font-weight:500;font-size:15px}
+.menu a:hover{color:var(--az)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:12px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .15s;white-space:nowrap;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-am{background:var(--am);color:var(--az-esc);box-shadow:0 10px 24px rgba(246,196,0,.35)}
+.btn-az{background:var(--az);color:#fff}
+.btn-borda{border:2px solid currentColor;background:transparent}
+.nav .btn{padding:11px 18px;font-size:14px}
+
+.hero{background:var(--az);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.035) 46px 48px)}
+.hero::after{content:"";position:absolute;left:-12%;bottom:-260px;width:620px;height:620px;border-radius:50%;background:var(--am);opacity:.12}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 90px}
+.pilula{display:inline-flex;align-items:center;gap:8px;background:rgba(246,196,0,.14);color:var(--am);border:1px solid rgba(246,196,0,.35);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-1.5px;margin:22px 0 18px}
+h1 em{font-style:normal;color:var(--am)}
+.lead{font-size:18.5px;color:rgba(255,255,255,.82);max-width:520px;margin-bottom:30px}
+.garantias{display:grid;gap:12px;list-style:none}
+.garantias li{display:flex;gap:12px;align-items:center;font-weight:500}
+.garantias b{width:28px;height:28px;border-radius:8px;background:var(--am);color:var(--az-esc);display:grid;place-items:center;flex:none;font-size:15px}
+
+.pedido{background:#fff;color:var(--texto);border-radius:24px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative}
+.pedido::before{content:"";position:absolute;top:-10px;left:30px;right:30px;height:10px;border-radius:12px 12px 0 0;background:var(--am)}
+.pedido h2{font-family:'Sora',sans-serif;font-size:24px;color:var(--az);letter-spacing:-.5px;margin-bottom:4px}
+.pedido p.ped-sub{color:var(--cinza);font-size:15px;margin-bottom:20px}
+.pedido form{display:grid;gap:14px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pedido label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--az)}
+.pedido input,.pedido select{font:inherit;font-weight:500;padding:13px 14px;border-radius:12px;border:2px solid #E6E4F0;background:var(--fundo);color:var(--texto);width:100%}
+.pedido input:focus,.pedido select:focus{outline:none;border-color:var(--am);background:#fff}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opcoes input{position:absolute;opacity:0;pointer-events:none}
+.opcoes span{display:block;text-align:center;padding:12px;border-radius:12px;border:2px solid #E6E4F0;font-weight:600;font-size:14px;cursor:pointer;color:var(--cinza)}
+.opcoes input:checked+span{border-color:var(--az);background:var(--az);color:#fff}
+.pedido .btn{width:100%;margin-top:4px;padding:16px}
+.pedido .nota{font-size:12.5px;color:var(--cinza);text-align:center}
+
+.faixa{background:var(--am);color:var(--az-esc)}
+.faixa .wrap{display:flex;justify-content:space-between;gap:16px 26px;padding:18px 0;font-weight:700;flex-wrap:wrap}
+.faixa span{display:flex;gap:10px;align-items:center}
+.faixa i{width:8px;height:8px;background:var(--az);transform:rotate(45deg);display:inline-block}
+
+section{padding:96px 0}
+.kicker{color:var(--az);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:4px;background:var(--am);border-radius:2px}
+h2.tit{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-1px;color:var(--az-esc);margin:14px 0 14px}
+.sub{color:var(--cinza);font-size:17px;max-width:640px}
+
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.serv{background:#fff;border-radius:20px;padding:28px;border:1px solid rgba(36,26,82,.07);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.serv:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(36,26,82,.1)}
+.serv .ico{width:56px;height:56px;border-radius:16px;background:var(--az);display:grid;place-items:center;margin-bottom:18px}
+.serv .ico svg{width:28px;height:28px;stroke:var(--am);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.serv h3{font-size:18.5px;color:var(--az-esc);margin-bottom:6px}
+.serv p{color:var(--cinza);font-size:15px}
+.serv .num{position:absolute;right:20px;top:16px;font-family:'Sora';font-weight:800;font-size:44px;color:rgba(36,26,82,.06)}
+
+.como{background:var(--az-esc);color:#fff}
+.como h2.tit{color:#fff}
+.como .sub{color:rgba(255,255,255,.75)}
+.como .kicker{color:var(--am)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;counter-reset:p}
+.passo{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px}
+.passo::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--am);color:var(--az-esc);font-family:'Sora';font-weight:800;font-size:20px;margin-bottom:18px}
+.passo h3{font-size:19px;margin-bottom:6px}
+.passo p{color:rgba(255,255,255,.72);font-size:15px}
+.como .acoes{margin-top:40px}
+
+.avaliar{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:var(--am-claro);border-radius:28px;padding:50px}
+.avaliar .estrelas{font-size:34px;color:var(--am);letter-spacing:4px;text-shadow:0 2px 0 rgba(36,26,82,.15)}
+.avaliar .lado{text-align:center}
+.avaliar .lado p{color:var(--cinza);font-size:14px;margin-top:10px}
+
+.visite{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.info{display:grid;gap:18px;margin:26px 0 30px}
+.info div{display:flex;gap:14px}
+.info svg{width:24px;height:24px;flex:none;stroke:var(--az);fill:none;stroke-width:1.8;margin-top:2px}
+.info b{display:block;color:var(--az-esc)}
+.info span{color:var(--cinza)}
+.acoes{display:flex;gap:14px;flex-wrap:wrap}
+.visite .btn-borda{color:var(--az)}
+.mapa{border-radius:24px;overflow:hidden;height:420px;border:6px solid #fff;box-shadow:0 20px 40px rgba(36,26,82,.12)}
+.mapa iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--az-esc);color:rgba(255,255,255,.7);padding:42px 0 30px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .marca{color:#fff}
+footer .marca small{color:rgba(255,255,255,.55)}
+.zap{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.zap svg{width:30px;height:30px}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:44px;padding:50px 0 64px}
+  .servicos,.passos{grid-template-columns:1fr 1fr}
+  .avaliar{grid-template-columns:1fr;padding:34px 26px}
+  .visite{grid-template-columns:1fr}
+  section{padding:68px 0}
+}
+@media (max-width:560px){
+  .nav .btn span{display:none}
+  .nav .btn{padding:11px 13px}
+  .marca{font-size:16px}
+  .marca svg{width:40px;height:40px}
+  .pedido{padding:24px 20px}
+  .linha{grid-template-columns:1fr}
+  .servicos,.passos{grid-template-columns:1fr}
+  .acoes .btn{width:100%}
+  .mapa{height:320px}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Demonstração de proposta de site. Não é o site oficial da GR Auto Peças.</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <clipPath id="c"><circle cx="50" cy="50" r="48"/></clipPath>
+      <g clip-path="url(#c)">
+        <rect x="0" y="0" width="50" height="100" fill="#F6C400"/>
+        <rect x="50" y="0" width="50" height="100" fill="#241A52"/>
+        <g fill="#241A52">
+          <rect x="44" y="6" width="6" height="5"/><rect x="44" y="18" width="6" height="5"/><rect x="44" y="30" width="6" height="5"/><rect x="44" y="42" width="6" height="5"/><rect x="44" y="54" width="6" height="5"/><rect x="44" y="66" width="6" height="5"/><rect x="44" y="78" width="6" height="5"/><rect x="44" y="90" width="6" height="5"/>
+        </g>
+        <g fill="#F6C400">
+          <rect x="50" y="12" width="6" height="5"/><rect x="50" y="24" width="6" height="5"/><rect x="50" y="36" width="6" height="5"/><rect x="50" y="48" width="6" height="5"/><rect x="50" y="60" width="6" height="5"/><rect x="50" y="72" width="6" height="5"/><rect x="50" y="84" width="6" height="5"/>
+        </g>
+      </g>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#150F33" stroke-width="3"/>
+      <text x="27" y="63" text-anchor="middle" font-family="Sora,Arial Black,sans-serif" font-weight="800" font-size="38" fill="#241A52">G</text>
+      <text x="74" y="63" text-anchor="middle" font-family="Sora,Arial Black,sans-serif" font-weight="800" font-size="38" fill="#F6C400">R</text>
+    </symbol>
+    <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="marca"><svg><use href="#logo"/></svg><span>GR AUTO PEÇAS<small>PEÇAS E SERVIÇOS</small></span></a>
+    <nav class="menu">
+      <a href="#pedido">Pedir peça</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#como">Como funciona</a>
+      <a href="#visite">Como chegar</a>
+    </nav>
+    <a class="btn btn-am" href="#pedido"><svg><use href="#zap"/></svg><span>Pedir minha peça</span></a>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="pilula">Vila Poty · Paulo Afonso</span>
+      <h1>A peça certa, <em>com o pedido pronto</em> em 1 minuto.</h1>
+      <p class="lead">Venda de peças, alinhamento e balanceamento, troca de óleo, para-brisas e escapamentos. Monte seu pedido aqui e ele chega pronto no WhatsApp da loja.</p>
+      <ul class="garantias">
+        <li><b>✓</b>Pedido completo em menos de 1 minuto</li>
+        <li><b>✓</b>Retire na loja ou receba onde estiver</li>
+        <li><b>✓</b>Serviço feito ali mesmo, na oficina</li>
+      </ul>
+    </div>
+
+    <div class="pedido" id="pedido">
+      <h2>Faça seu pedido</h2>
+      <p class="ped-sub">Preencha e envie. A equipe confere no estoque e responde com o preço.</p>
+      <form id="form-pedido">
+        <div class="linha">
+          <label>Carro<input data-campo="Carro" placeholder="Ex.: Corolla" required></label>
+          <label>Ano<input data-campo="Ano" placeholder="Ex.: 2018" inputmode="numeric"></label>
+        </div>
+        <label>Peça ou serviço<input data-campo="Peça ou serviço" placeholder="Ex.: pastilha de freio dianteira" required></label>
+        <div class="opcoes">
+          <label><input type="radio" name="rec" value="Vou retirar na loja" checked><span>Retirar na loja</span></label>
+          <label><input type="radio" name="rec" value="Quero receber (entrega)"><span>Quero entrega</span></label>
+        </div>
+        <label>Seu nome<input data-campo="Nome" placeholder="Como podemos te chamar?"></label>
+        <button class="btn btn-am" type="submit"><svg><use href="#zap"/></svg>Enviar pedido pelo WhatsApp</button>
+        <p class="nota">Você revisa a mensagem antes de enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="wrap">
+  <span><i></i>Peças</span><span><i></i>Alinhamento e balanceamento</span><span><i></i>Óleo de motor e câmbio automático</span><span><i></i>Para-brisas e vidro vigia</span><span><i></i>Escapamentos</span>
+</div></div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="kicker">Serviços</div>
+    <h2 class="tit">Compra a peça e já resolve aqui</h2>
+    <p class="sub">Clientes dizem que a GR "tem tudo". E o que precisa de instalação, a oficina faz no mesmo endereço.</p>
+    <div class="servicos">
+      <div class="serv"><span class="num">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Venda de peças</h3><p>Freio, suspensão, motor e o que mais o seu carro pedir.</p></div>
+      <div class="serv"><span class="num">02</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></div><h3>Alinhamento e balanceamento</h3><p>Carro firme na estrada, sem puxar e sem trepidar.</p></div>
+      <div class="serv"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3z"/></svg></div><h3>Óleo de motor</h3><p>Troca de óleo com o produto indicado para o seu motor.</p></div>
+      <div class="serv"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v8M12 8v8M18 8v4H6"/></svg></div><h3>Câmbio automático</h3><p>Troca de óleo do câmbio automático para ele durar mais.</p></div>
+      <div class="serv"><span class="num">05</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 15c2-6 5-9 9-9s7 3 9 9z"/><path d="M8 13l3-4"/></svg></div><h3>Para-brisas e vigia</h3><p>Troca do vidro da frente e do vidro traseiro.</p></div>
+      <div class="serv"><span class="num">06</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 14h11a3 3 0 0 0 3-3V9h4v6h2M16 12h4"/><path d="M5 18c1-1 2-1 3 0s2 1 3 0"/></svg></div><h3>Escapamentos</h3><p>Escapamento trocado e o carro de volta ao silêncio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="como">
+  <div class="wrap">
+    <div class="kicker">Como funciona</div>
+    <h2 class="tit">Pediu, a gente responde</h2>
+    <p class="sub">Seu pedido chega completo, com carro, ano e peça. Assim a resposta vem mais rápido.</p>
+    <div class="passos">
+      <div class="passo"><h3>Você monta o pedido</h3><p>Preenche o formulário do site e envia pelo WhatsApp em um toque.</p></div>
+      <div class="passo"><h3>A loja confere o estoque</h3><p>A equipe já sabe exatamente o que você precisa e responde com o preço.</p></div>
+      <div class="passo"><h3>Retira ou recebe</h3><p>Busque na loja da Vila Poty ou receba a peça onde estiver.</p></div>
+    </div>
+    <div class="acoes"><a class="btn btn-am" href="#pedido"><svg><use href="#zap"/></svg>Fazer meu pedido agora</a></div>
+  </div>
+</section>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="avaliar">
+      <div>
+        <div class="kicker">Sua opinião conta</div>
+        <h2 class="tit">Já comprou com a gente?</h2>
+        <p class="sub">Conte como foi no Google. Sua avaliação ajuda outros motoristas de Paulo Afonso e ajuda a gente a melhorar cada vez mais.</p>
+      </div>
+      <div class="lado">
+        <div class="estrelas">★★★★★</div>
+        <a class="btn btn-az" style="margin-top:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/place/data=!4m2!3m1!1s0x70931007b0218a3:0xe64f96f48862dd5f">Avaliar no Google</a>
+        <p>Leva menos de 1 minuto</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="wrap visite">
+    <div>
+      <div class="kicker">Venha nos visitar</div>
+      <h2 class="tit">Na Rua Santos Dumont</h2>
+      <div class="info">
+        <div><svg viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>Endereço</b><span>R. Santos Dumont, Vila Poty, Paulo Afonso (BA)</span></p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><p><b>WhatsApp</b><span>(75) 98867-3655</span></p></div>
+        <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><p><b>Instagram</b><span><a href="https://www.instagram.com/gr.autopecas/" target="_blank" rel="noopener">@gr.autopecas</a></span></p></div>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-az" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-9.400657,-38.2198367">Abrir rota no mapa</a>
+        <a class="btn btn-borda" data-zap="Olá, GR Auto Peças! Vim pelo site e gostaria de atendimento." href="#">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="mapa"><iframe loading="lazy" title="Mapa da GR Auto Peças" src="https://www.google.com/maps?q=-9.400657,-38.2198367&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="marca"><svg><use href="#logo"/></svg><span>GR AUTO PEÇAS<small>PEÇAS E SERVIÇOS</small></span></div>
+    <div>R. Santos Dumont, Vila Poty, Paulo Afonso (BA) · (75) 98867-3655</div>
+  </div>
+</footer>
+
+<a class="zap" data-zap="Olá, GR Auto Peças! Vim pelo site e gostaria de atendimento." href="#" aria-label="Falar no WhatsApp"><svg><use href="#zap"/></svg></a>
+
+<script>
+const ZAP = '5575988673655';
+const abrir = t => 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-zap]').forEach(a => { a.href = abrir(a.dataset.zap); a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('form-pedido').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const f = ev.target;
+  let t = 'Olá, GR Auto Peças! Vim pelo site e gostaria de fazer um pedido.';
+  f.querySelectorAll('[data-campo]').forEach(c => { if (c.value.trim()) t += '\n' + c.dataset.campo + ': ' + c.value.trim(); });
+  t += '\nRecebimento: ' + f.querySelector('input[name=rec]:checked').value;
+  window.open(abrir(t), '_blank');
+});
+</script>
+</body>
+</html>
