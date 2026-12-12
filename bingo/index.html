@@ -137,7 +137,7 @@ h3{margin:0 0 6px;font-size:18px}
      <button class="ghost" data-mode="linha">Linha</button>
      <button class="ghost" data-mode="cheia">Cartela cheia</button>
     </div>
-    <p class="muted" style="margin:6px 0 0">Linha vale linha, coluna ou diagonal.</p>
+    <p class="muted" style="margin:6px 0 0">Linha vale qualquer linha completa (5 números na horizontal).</p>
    </div>
    <div class="panel">
     <h3>Pedidos de BINGO</h3>
@@ -193,13 +193,13 @@ function cartela(id,round){
  const r=rng(hash(sala+'|'+id+'|'+round));const cols=[];
  for(let c=0;c<5;c++){const p=[];for(let i=1;i<=15;i++)p.push(c*15+i);
   for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
-  cols.push(p.slice(0,5).sort((a,b)=>a-b))}
- cols[2][2]=0;return cols}
+  cols.push(p.slice(0,3).sort((a,b)=>a-b))}
+ return cols}
 function venceu(card,drawn,mode){
- const s=new Set(drawn);s.add(0);const m=(c,r)=>s.has(card[c][r]);
- if(mode==='cheia'){for(let c=0;c<5;c++)for(let r=0;r<5;r++)if(!m(c,r))return false;return true}
- for(let i=0;i<5;i++){let row=true,col=true;for(let j=0;j<5;j++){if(!m(j,i))row=false;if(!m(i,j))col=false}if(row||col)return true}
- let d1=true,d2=true;for(let i=0;i<5;i++){if(!m(i,i))d1=false;if(!m(i,4-i))d2=false}return d1||d2}
+ const s=new Set(drawn);const m=(c,r)=>s.has(card[c][r]);
+ if(mode==='cheia'){for(let c=0;c<5;c++)for(let r=0;r<3;r++)if(!m(c,r))return false;return true}
+ for(let r=0;r<3;r++){let row=true;for(let c=0;c<5;c++)if(!m(c,r))row=false;if(row)return true}
+ return false}
 
 function setNet(on){$('net').classList.toggle('on',on);$('net').querySelector('span').textContent=on?'ao vivo':'reconectando'}
 async function pub(obj){for(let i=0;i<3;i++){try{const r=await fetch(NTFY+topic(),{method:'POST',body:JSON.stringify(obj)});if(r.ok)return true}catch(e){}await new Promise(r=>setTimeout(r,800))}setNet(false);return false}
@@ -241,9 +241,8 @@ else if(!isHost){
  function renderCard(novos){
   if(cardRound!==S.round){card=cartela(id,S.round);cardRound=S.round}
   const s=new Set(S.drawn);let h='';for(const c of L)h+='<div class="hd">'+c+'</div>';
-  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const n=card[c][r];
-   if(n===0)h+='<div class="cell free">LIVRE</div>';
-   else h+='<div class="cell'+(s.has(n)?' m':'')+(novos.has(n)?' novo':'')+'">'+n+'</div>'}
+  for(let r=0;r<3;r++)for(let c=0;c<5;c++){const n=card[c][r];
+   h+='<div class="cell'+(s.has(n)?' m':'')+(novos.has(n)?' novo':'')+'">'+n+'</div>'}
   $('jCard').innerHTML=h}
  function render(){
   const novos=new Set(S.drawn.slice(prevLen>S.drawn.length?0:prevLen));
