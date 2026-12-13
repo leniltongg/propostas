@@ -29,6 +29,9 @@ label{font-weight:900}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .muted{color:#666;font-size:14px}
 .hide{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(27,27,27,.9);display:grid;place-items:center;z-index:9;padding:20px}
+.ov .bx{background:var(--yel);border-radius:24px;padding:30px 22px;text-align:center;max-width:400px;width:100%;animation:pop .5s ease}
+.ov h2{font-size:42px;margin:0 0 10px;line-height:1.05}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -83,6 +86,7 @@ label{font-weight:900}
 .banner b{color:var(--yel)}
 </style>
 <section id="jog" class="hide">
+ <button class="yel" id="bSom" style="width:100%;margin-bottom:14px;font-size:18px">Ativar som e vibração</button>
  <div id="jBanner" class="banner hide"></div>
  <div class="panel">
   <div class="topo">
@@ -125,6 +129,7 @@ label{font-weight:900}
 h3{margin:0 0 6px;font-size:18px}
 </style>
 <section id="host" class="hide">
+ <div id="hErro" class="banner hide" style="background:#fff;color:#c8261a">Não consegui enviar para os celulares. <button id="bRetry" class="yel" style="margin-left:8px">Tentar de novo</button></div>
  <div id="hBanner" class="banner hide"></div>
  <div class="grid2">
   <div>
@@ -169,6 +174,7 @@ h3{margin:0 0 6px;font-size:18px}
   </div>
  </div>
 </section>
+<div id="ov" class="ov hide"><div class="bx"><h2 id="ovT"></h2><p id="ovS" style="font-size:18px;font-weight:700;margin:0 0 18px"></p><button id="ovX" style="width:100%">Fechar</button></div></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -219,6 +225,12 @@ function ouvir(fn,resync){
 const falarOk=()=>'speechSynthesis' in window;
 function falar(n){if(!voz||!falarOk())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(letra(n)+', '+n);u.lang='pt-BR';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 let voz=st.get('bingo-voz')!==false;
+let actx=null;
+function ativarSom(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
+function beep(fs,d=.14){if(!actx)return;try{let t=actx.currentTime;for(const f of fs){const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d+.03);t+=d*.9}}catch(e){}}
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function mostrarOv(t,sub){$('ovT').textContent=t;$('ovS').textContent=sub;$('ov').classList.remove('hide')}
+$('ovX').onclick=()=>$('ov').classList.add('hide');
 
 /* ---------- INICIO ---------- */
 if(!sala){
@@ -233,10 +245,11 @@ else if(!isHost){
  let id=st.get(kId);if(!id){id=rid(10);st.set(kId,id)}
  let nome=st.get(kNome);
  let S={round:1,drawn:[],mode:'linha',winner:null,seq:0};
- let card=null,cardRound=-1,pedido=-1,prevLen=0;
+ let card=null,cardRound=-1,pedido=-1,prevLen=0,carregado=false,vistoW=st.get('bingo-w-'+sala)||'';
  $('jSala').textContent=sala;
  const pedirNome=()=>{show('nome');$('iNome').value=nome||'';$('iNome').focus()};
- $('fNome').onsubmit=e=>{e.preventDefault();const v=$('iNome').value.trim().slice(0,30);if(!v)return;const novo=!nome;nome=v;st.set(kNome,v);iniciar(novo)};
+ $('fNome').onsubmit=e=>{e.preventDefault();ativarSom();$('bSom').classList.add('hide');const v=$('iNome').value.trim().slice(0,30);if(!v)return;const novo=!nome;nome=v;st.set(kNome,v);iniciar(novo)};
+ $('bSom').onclick=()=>{ativarSom();beep([660,880]);vib(80);$('bSom').classList.add('hide')};
  $('trocaNome').onclick=e=>{e.preventDefault();pedirNome()};
  function renderCard(novos){
   if(cardRound!==S.round){card=cartela(id,S.round);cardRound=S.round}
@@ -254,7 +267,7 @@ else if(!isHost){
   $('jInfo').textContent=(S.drawn.length?S.drawn.length+' números sorteados':'Aguardando o primeiro número')+' · rodada '+S.round+' · valendo '+(S.mode==='cheia'?'cartela cheia':'linha');
   $('jUlt').innerHTML=S.drawn.slice(-6,-1).reverse().map(n=>'<span>'+letra(n)+' '+n+'</span>').join('');
   renderCard(prevLen>S.drawn.length?new Set():novos);
-  if(card&&novos.size&&S.drawn.length>prevLen&&card.flat().includes(last)&&navigator.vibrate){try{navigator.vibrate(150)}catch(e){}}
+  if(card&&S.drawn.length===prevLen+1&&carregado){if(card.flat().includes(last)){beep([880,1175]);vib([150,80,150])}else beep([523],.08)}
   const ok=card&&venceu(card,S.drawn,S.mode);
   const jaPediu=pedido===S.round*1000+S.drawn.length;
   $('bBingo').disabled=!ok||jaPediu;
@@ -263,6 +276,12 @@ else if(!isHost){
   const bn=$('jBanner');
   if(S.winner){bn.classList.remove('hide');bn.innerHTML='<b>'+esc(S.winner.name)+'</b> ganhou '+(S.winner.mode==='cheia'?'a cartela cheia':'na linha')+'!'+(S.winner.id===id?' Parabéns!':'')}
   else bn.classList.add('hide');
+  const wk=S.winner?S.round+'|'+S.winner.id+'|'+S.winner.mode:'';
+  if(S.winner&&wk!==vistoW&&!carregado){vistoW=wk;st.set('bingo-w-'+sala,wk)}
+  if(S.winner&&wk!==vistoW){vistoW=wk;st.set('bingo-w-'+sala,wk);
+   const tipo=S.winner.mode==='cheia'?'a cartela cheia':'na linha';
+   if(S.winner.id===id){mostrarOv('Você ganhou!','Parabéns, '+nome+'! Você fez '+(S.winner.mode==='cheia'?'cartela cheia':'linha')+'. Vá buscar seu prêmio.');beep([523,659,784,1047],.2);vib([300,100,300,100,600])}
+   else{mostrarOv(S.winner.name+' ganhou!','Bingo '+tipo+' na rodada '+S.round+'.');beep([784,659],.15);vib(200)}}
   prevLen=S.drawn.length}
  function aplicar(m){if(m&&m.t==='state'&&m.seq>=S.seq){S=m;render()}}
  async function resync(){const h=await historico();if(!h)return;const sts=h.filter(m=>m.t==='state');if(sts.length)aplicar(sts.reduce((a,b)=>b.seq>=a.seq?b:a))}
@@ -272,7 +291,7 @@ else if(!isHost){
   show('jog');render();
   pub({t:'join',id,name:nome});
   if(iniciado)return;iniciado=true;
-  await resync();ouvir(aplicar,resync)}
+  await resync();carregado=true;ouvir(aplicar,resync)}
  if(nome)iniciar(false);else{pedirNome();setNet(true)}
 }
 
@@ -290,7 +309,8 @@ else{
  $('bCopiar').onclick=async()=>{try{await navigator.clipboard.writeText(linkJog);$('bCopiar').textContent='Copiado!'}catch(e){$('bCopiar').textContent='Copie o link acima'}setTimeout(()=>$('bCopiar').textContent='Copiar link',2000)};
  $('bVoz').textContent='Voz: '+(voz?'ligada':'desligada');
  $('bVoz').onclick=()=>{voz=!voz;st.set('bingo-voz',voz);$('bVoz').textContent='Voz: '+(voz?'ligada':'desligada')};
- async function salvar(){S.seq++;S.t='state';S.ts=Date.now();st.set(kS,S);render();await pub(S)}
+ async function salvar(){S.seq++;S.t='state';S.ts=Date.now();st.set(kS,S);render();const ok=await pub(S);$('hErro').classList.toggle('hide',ok);return ok}
+ $('bRetry').onclick=async()=>{$('bRetry').textContent='Enviando...';const ok=await pub(S);$('bRetry').textContent='Tentar de novo';$('hErro').classList.toggle('hide',ok)};
  function render(){
   const last=S.drawn[S.drawn.length-1];
   $('hBall').innerHTML=last?'<span><small>'+letra(last)+'</small><br>'+last+'</span>':'<span>?</span>';
@@ -309,14 +329,14 @@ else{
   if(!cs.length){$('hClaims').innerHTML='<p class="muted">Ninguém gritou ainda.</p>';return}
   $('hClaims').innerHTML=cs.slice().reverse().map((c,i)=>{const v=venceu(cartela(c.id,c.round),S.drawn,S.mode);
    return '<div class="claim"><div><b>'+esc(c.name)+'</b> <span class="tag '+(v?'v':'x')+'">'+(v?'cartela confere':'não confere')+'</span></div>'+(v?'<button class="yel" data-win="'+esc(c.id)+'">Confirmar vencedor</button>':'')+'</div>'}).join('')}
- $('hClaims').onclick=e=>{const b=e.target.closest('[data-win]');if(!b)return;const c=claims.find(x=>x.id===b.dataset.win&&x.round===S.round);if(!c)return;S.winner={id:c.id,name:c.name,mode:S.mode};salvar()};
+ $('hClaims').onclick=e=>{const b=e.target.closest('[data-win]');if(!b)return;const c=claims.find(x=>x.id===b.dataset.win&&x.round===S.round);if(!c)return;S.winner={id:c.id,name:c.name,mode:S.mode};salvar().then(ok=>{if(ok)mostrarOv('Vencedor confirmado',c.name+' ganhou. O aviso foi enviado para todos os celulares.')})};
  function receber(m){
   if(!m)return;
   if(m.t==='join'&&m.id){jogadores.set(m.id,String(m.name||'?').slice(0,30));renderJog()}
-  else if(m.t==='bingo'&&m.id){jogadores.set(m.id,String(m.name||'?').slice(0,30));claims=claims.filter(c=>!(c.id===m.id&&c.round===m.round));claims.push({id:m.id,name:String(m.name||'?').slice(0,30),round:m.round});renderClaims();renderJog();try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}}
+  else if(m.t==='bingo'&&m.id){jogadores.set(m.id,String(m.name||'?').slice(0,30));claims=claims.filter(c=>!(c.id===m.id&&c.round===m.round));claims.push({id:m.id,name:String(m.name||'?').slice(0,30),round:m.round});renderClaims();renderJog();beep([988,988,988],.12);vib([100,60,100])}
   else if(m.t==='state'&&m.seq>S.seq){S=m;st.set(kS,S);render()}}
  async function resync(){const h=await historico();if(!h)return;for(const m of h)receber(m)}
- $('bSortear').onclick=()=>{const s=new Set(S.drawn);const rest=[];for(let n=1;n<=75;n++)if(!s.has(n))rest.push(n);if(!rest.length)return;
+ $('bSortear').onclick=()=>{ativarSom();const s=new Set(S.drawn);const rest=[];for(let n=1;n<=75;n++)if(!s.has(n))rest.push(n);if(!rest.length)return;
   const n=rest[crypto.getRandomValues(new Uint32Array(1))[0]%rest.length];S.drawn=[...S.drawn,n];
   const b=$('hBall');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');falar(n);salvar()};
  $('bDesfazer').onclick=()=>{if(!S.drawn.length)return;S.drawn=S.drawn.slice(0,-1);salvar()};
