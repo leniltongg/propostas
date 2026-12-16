@@ -52,13 +52,20 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .hero{background:var(--tinta);color:#fff;overflow:hidden;position:relative}
 .hero-nome{display:flex;justify-content:center;font-stretch:125%;font-weight:200;font-size:clamp(64px,17.2vw,250px);line-height:.82;letter-spacing:.04em;text-align:center;padding-top:clamp(28px,5vw,56px);color:#fff;user-select:none}
 /* roda: as fotos giram em volta, como uma roda gigante deitada */
-.roda-palco{--w:190px;--n:10;--r:calc(var(--w) * 1.54 + 120px);height:calc(var(--w) * 2.15);perspective:1600px;perspective-origin:50% 0%;margin-top:clamp(8px,1.5vw,20px);position:relative;touch-action:pan-y;cursor:grab}
+.roda-palco{--w:190px;--n:10;--r:calc(var(--w) * 1.54 + 120px);height:calc(var(--w) * 2.55);perspective:1600px;perspective-origin:50% 0%;margin-top:clamp(8px,1.5vw,20px);position:relative;touch-action:pan-y;cursor:grab}
 .roda-palco:active{cursor:grabbing}
 .roda{position:absolute;left:50%;top:16%;width:var(--w);aspect-ratio:3/4;margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -0.35)) rotateX(-11deg) rotateY(var(--giro,0deg))}
 .roda figure{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));backface-visibility:visible}
 .roda figure{cursor:pointer}
 .roda-palco,.roda-palco *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.roda img{-webkit-user-drag:none;pointer-events:none}
+.roda img{-webkit-user-drag:none;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1);-webkit-box-reflect:below 6px linear-gradient(transparent 62%,rgba(255,255,255,.22))}
+.roda figure.frente img{transform:scale(1.07)}
+.roda-palco::before{content:"";position:absolute;left:50%;top:58%;width:min(1100px,130%);height:46%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.07),transparent 65%);pointer-events:none}
+.roda-legenda{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:4px;min-height:44px;opacity:0;transform:translateY(6px)}
+.roda-legenda.on{opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+.roda-legenda span{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,30px);color:#fff}
+.roda-legenda button{font-size:14px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px}
+.roda-legenda button:hover{background:#fff;color:#000}
 .peca.destaque .foto{outline:2px solid var(--tinta);outline-offset:6px;transition:outline-offset .3s}
 .roda img{width:100%;height:100%;object-fit:cover;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
 .roda-palco::after{content:"";position:absolute;left:50%;bottom:2%;width:min(760px,90%);height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);pointer-events:none}
@@ -185,7 +192,7 @@ dialog.sacola[open]{animation:entra .28s ease}
 @media (max-width:720px){
   .topo nav{display:none}
   .grade{grid-template-columns:repeat(2,1fr);gap:28px 14px}
-  .roda-palco{--w:112px;--r:calc(var(--w) * 1.54 + 34px);height:calc(var(--w) * 2.5);perspective:900px}
+  .roda-palco{--w:112px;--r:calc(var(--w) * 1.54 + 34px);height:calc(var(--w) * 2.95);perspective:900px}
 
   .linhas{grid-template-columns:1fr}
   .linha-item,.linha-item + .linha-item{padding:22px 0;border-right:0;border-bottom:1px solid var(--linha)}
@@ -232,6 +239,10 @@ dialog.sacola[open]{animation:entra .28s ease}
         <figure style="--i:8" data-peca="tenis" role="link" tabindex="0"><img draggable="false" src="fotos/tenis-couro.jpg" alt="Tênis de couro"></figure>
         <figure style="--i:9" data-peca="base" role="link" tabindex="0"><img draggable="false" src="fotos/strong-calm.jpg" alt="Camiseta e short Cairos"></figure>
       </div>
+    </div>
+    <div class="roda-legenda" id="roda-legenda" aria-live="polite">
+      <span id="leg-nome"></span>
+      <button type="button" id="leg-ver">Ver peça</button>
     </div>
     <div class="hero-base">
       <p>Design brasileiro, fabricação própria. Do treino ao jantar.</p>
@@ -487,29 +498,66 @@ let tt;
 function aviso(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
 atualizar();
 
-// roda gigante deitada: gira sozinha, para com o mouse em cima e dá para arrastar
+// roda gigante deitada: gira sozinha, tem inércia ao arrastar e apresenta a peça da frente
 (function(){
   const palco = $("#roda-palco"), roda = $("#roda"), figs = [...roda.children];
+  const legNome = $("#leg-nome"), legVer = $("#leg-ver"), leg = $("#roda-legenda");
+  const nomes = Object.fromEntries(PECAS.map(p=>[p.id, p.nome]));
+  const passo = 360 / figs.length;
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let giro = 0, vel = calmo ? 0 : 0.09, parado = false, arrastando = false, x0 = 0, g0 = 0, ultimo = performance.now();
+  const BASE = calmo ? 0 : -0.022;          // graus por milissegundo
+  let giro = 0, impulso = 0, parado = false, arrastando = false;
+  let x0 = 0, g0 = 0, moveu = 0, ultimo = performance.now(), ultX = 0, ultT = 0, velArraste = 0, frente = -1;
+
   function quadro(t){
     const dt = Math.min(t - ultimo, 50); ultimo = t;
-    if (!parado && !arrastando) giro -= vel * dt * 0.25;
+    if (!arrastando){
+      giro += impulso * dt;
+      impulso *= Math.pow(0.955, dt / 16);   // freia aos poucos
+      if (Math.abs(impulso) < 0.002) impulso = 0;
+      if (!parado) giro += BASE * dt * (impulso ? 0.3 : 1);
+    }
     roda.style.setProperty("--giro", giro + "deg");
-    figs.forEach((f,i)=>{ const c = Math.cos((i * 36 + giro) * Math.PI / 180); f.style.filter = `brightness(${0.62 + 0.38 * (c + 1) / 2}) saturate(${0.7 + 0.3 * (c + 1) / 2})`; });
+    let melhor = -2, idx = 0;
+    figs.forEach((f,i)=>{
+      const c = Math.cos((i * passo + giro) * Math.PI / 180);
+      const luz = (c + 1) / 2;
+      f.style.filter = `brightness(${0.45 + 0.55 * luz}) saturate(${0.6 + 0.4 * luz})`;
+      if (c > melhor){ melhor = c; idx = i; }
+    });
+    if (idx !== frente){
+      if (frente >= 0) figs[frente].classList.remove("frente");
+      frente = idx; figs[idx].classList.add("frente");
+      leg.classList.remove("on"); void leg.offsetWidth;
+      legNome.textContent = nomes[figs[idx].dataset.peca] || "";
+      leg.classList.add("on");
+    }
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
+
   palco.addEventListener("mouseenter", ()=>parado = true);
   palco.addEventListener("mouseleave", ()=>parado = false);
-  let moveu = 0;
   palco.addEventListener("dragstart", e=>e.preventDefault());
   palco.addEventListener("contextmenu", e=>e.preventDefault());
   palco.addEventListener("selectstart", e=>e.preventDefault());
-  palco.addEventListener("pointerdown", e=>{ arrastando = true; moveu = 0; x0 = e.clientX; g0 = giro; palco.setPointerCapture(e.pointerId); });
-  palco.addEventListener("pointermove", e=>{ if (arrastando){ moveu = Math.max(moveu, Math.abs(e.clientX - x0)); giro = g0 + (e.clientX - x0) * 0.3; } });
+  palco.addEventListener("pointerdown", e=>{
+    arrastando = true; impulso = 0; moveu = 0; velArraste = 0;
+    x0 = ultX = e.clientX; ultT = performance.now(); g0 = giro;
+    palco.setPointerCapture(e.pointerId);
+  });
+  palco.addEventListener("pointermove", e=>{
+    if (!arrastando) return;
+    const agora = performance.now(), dx = e.clientX - ultX, dtm = Math.max(agora - ultT, 1);
+    velArraste = 0.7 * velArraste + 0.3 * (dx * 0.3 / dtm);
+    ultX = e.clientX; ultT = agora;
+    moveu = Math.max(moveu, Math.abs(e.clientX - x0));
+    giro = g0 + (e.clientX - x0) * 0.3;
+  });
   ["pointerup","pointercancel"].forEach(ev=>palco.addEventListener(ev, e=>{
+    if (!arrastando) return;
     arrastando = false;
+    if (performance.now() - ultT < 80) impulso = Math.max(-1.6, Math.min(1.6, velArraste));
     if (e.pointerType !== "mouse") parado = false;
     if (ev === "pointerup" && moveu < 6){
       const fig = document.elementFromPoint(e.clientX, e.clientY)?.closest("figure[data-peca]");
@@ -517,6 +565,7 @@ atualizar();
     }
   }));
   figs.forEach(f=>f.addEventListener("keydown", e=>{ if (e.key === "Enter") irPara(f.dataset.peca); }));
+  legVer.addEventListener("click", ()=>irPara(figs[frente].dataset.peca));
   function irPara(id){
     filtrar("tudo");
     const card = document.getElementById("peca-" + id); if (!card) return;
