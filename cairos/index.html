@@ -49,6 +49,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .roda-palco:active{cursor:grabbing}
 .roda{position:absolute;left:50%;top:16%;width:var(--w);aspect-ratio:3/4;margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -0.35)) rotateX(-11deg) rotateY(var(--giro,0deg))}
 .roda figure{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));backface-visibility:visible}
+.roda figure{cursor:pointer}
+.peca.destaque .foto{outline:2px solid var(--tinta);outline-offset:6px;transition:outline-offset .3s}
 .roda img{width:100%;height:100%;object-fit:cover;box-shadow:0 18px 30px -18px rgba(15,29,42,.45)}
 .roda-palco::after{content:"";position:absolute;left:50%;bottom:2%;width:min(760px,90%);height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(15,29,42,.22),transparent);pointer-events:none}
 .hero-base{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:26px 0 40px;flex-wrap:wrap}
@@ -205,16 +207,16 @@ dialog.sacola[open]{animation:entra .28s ease}
     <h1 class="hero-nome" aria-label="Cairos">CAIROS</h1>
     <div class="roda-palco" id="roda-palco" aria-label="Fotos da coleção girando">
       <div class="roda" id="roda">
-        <figure style="--i:0"><img src="fotos/camiseta-velo.jpg" alt="Camiseta Velo"></figure>
-        <figure style="--i:1"><img src="fotos/calca-roma.jpg" alt="Calça Roma Comfort"></figure>
-        <figure style="--i:2"><img src="fotos/short-conforto.jpg" alt="Short Conforto"></figure>
-        <figure style="--i:3"><img src="fotos/camisa-linho.jpg" alt="Camisa de linho"></figure>
-        <figure style="--i:4"><img src="fotos/short-jeri-foto.jpg" alt="Short Jeri"></figure>
-        <figure style="--i:5"><img src="fotos/mocassim.jpg" alt="Mocassim de camurça"></figure>
-        <figure style="--i:6"><img src="fotos/poliamida.jpg" alt="Short de poliamida"></figure>
-        <figure style="--i:7"><img src="fotos/bermuda-motion.jpg" alt="Bermuda Motion"></figure>
-        <figure style="--i:8"><img src="fotos/tenis-couro.jpg" alt="Tênis de couro"></figure>
-        <figure style="--i:9"><img src="fotos/strong-calm.jpg" alt="Camiseta e short Cairos"></figure>
+        <figure style="--i:0" data-peca="velo" role="link" tabindex="0"><img src="fotos/camiseta-velo.jpg" alt="Camiseta Velo"></figure>
+        <figure style="--i:1" data-peca="roma" role="link" tabindex="0"><img src="fotos/calca-roma.jpg" alt="Calça Roma Comfort"></figure>
+        <figure style="--i:2" data-peca="conforto" role="link" tabindex="0"><img src="fotos/short-conforto.jpg" alt="Short Conforto"></figure>
+        <figure style="--i:3" data-peca="linho" role="link" tabindex="0"><img src="fotos/camisa-linho.jpg" alt="Camisa de linho"></figure>
+        <figure style="--i:4" data-peca="jeri" role="link" tabindex="0"><img src="fotos/short-jeri-foto.jpg" alt="Short Jeri"></figure>
+        <figure style="--i:5" data-peca="mocassim" role="link" tabindex="0"><img src="fotos/mocassim.jpg" alt="Mocassim de camurça"></figure>
+        <figure style="--i:6" data-peca="poliamida" role="link" tabindex="0"><img src="fotos/poliamida.jpg" alt="Short de poliamida"></figure>
+        <figure style="--i:7" data-peca="motion" role="link" tabindex="0"><img src="fotos/bermuda-motion.jpg" alt="Bermuda Motion"></figure>
+        <figure style="--i:8" data-peca="tenis" role="link" tabindex="0"><img src="fotos/tenis-couro.jpg" alt="Tênis de couro"></figure>
+        <figure style="--i:9" data-peca="base" role="link" tabindex="0"><img src="fotos/strong-calm.jpg" alt="Camiseta e short Cairos"></figure>
       </div>
     </div>
     <div class="hero-base">
@@ -382,7 +384,7 @@ let sacola = [], modo = "varejo";
 
 function card(p){
   const el = document.createElement("article");
-  el.className = "peca"; el.dataset.linha = p.linha;
+  el.className = "peca"; el.dataset.linha = p.linha; el.id = "peca-" + p.id;
   el.innerHTML = `
     <div class="foto"><img src="fotos/${p.foto}.jpg" alt="${p.nome}" loading="lazy"></div>
     <h3>${p.nome}</h3>
@@ -486,9 +488,25 @@ atualizar();
   requestAnimationFrame(quadro);
   palco.addEventListener("mouseenter", ()=>parado = true);
   palco.addEventListener("mouseleave", ()=>parado = false);
-  palco.addEventListener("pointerdown", e=>{ arrastando = true; x0 = e.clientX; g0 = giro; palco.setPointerCapture(e.pointerId); });
-  palco.addEventListener("pointermove", e=>{ if (arrastando) giro = g0 + (e.clientX - x0) * 0.3; });
-  ["pointerup","pointercancel"].forEach(ev=>palco.addEventListener(ev, e=>{ arrastando = false; if (e.pointerType !== "mouse") parado = false; }));
+  let moveu = 0;
+  palco.addEventListener("pointerdown", e=>{ arrastando = true; moveu = 0; x0 = e.clientX; g0 = giro; palco.setPointerCapture(e.pointerId); });
+  palco.addEventListener("pointermove", e=>{ if (arrastando){ moveu = Math.max(moveu, Math.abs(e.clientX - x0)); giro = g0 + (e.clientX - x0) * 0.3; } });
+  ["pointerup","pointercancel"].forEach(ev=>palco.addEventListener(ev, e=>{
+    arrastando = false;
+    if (e.pointerType !== "mouse") parado = false;
+    if (ev === "pointerup" && moveu < 6){
+      const fig = document.elementFromPoint(e.clientX, e.clientY)?.closest("figure[data-peca]");
+      if (fig) irPara(fig.dataset.peca);
+    }
+  }));
+  figs.forEach(f=>f.addEventListener("keydown", e=>{ if (e.key === "Enter") irPara(f.dataset.peca); }));
+  function irPara(id){
+    filtrar("tudo");
+    const card = document.getElementById("peca-" + id); if (!card) return;
+    card.scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "center"});
+    document.querySelectorAll(".peca.destaque").forEach(c=>c.classList.remove("destaque"));
+    card.classList.add("destaque"); setTimeout(()=>card.classList.remove("destaque"), 2600);
+  }
 })();
 </script>
 </body>
