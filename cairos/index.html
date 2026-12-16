@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cairos | Moda masculina</title>
+<meta name="description" content="Cairos, moda masculina com design brasileiro e fabricação própria. Varejo, atacado e envios. Paulo Afonso, BA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ceu:#B4D3E1;      /* o fundo azul do estúdio deles */
+  --nevoa:#E6F0F4;
+  --tinta:#0F1D2A;    /* azul-marinho das peças */
+  --tinta-2:#3C4A57;
+  --areia:#C49A6C;    /* camurça do mocassim */
+  --branco:#FBFDFE;
+  --linha:rgba(15,29,42,.16);
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Archivo", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-stretch:100%;color:var(--tinta);background:var(--branco);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.aviso{background:var(--tinta);color:var(--nevoa);font-size:13px;text-align:center;padding:7px 16px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(251,253,254,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.marca{font-stretch:125%;font-weight:300;letter-spacing:.32em;font-size:19px;text-decoration:none;margin-right:auto}
+.topo nav{display:flex;gap:26px;font-size:14px}
+.topo nav a{text-decoration:none;opacity:.75}
+.topo nav a:hover{opacity:1}
+.btn-sacola{display:flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--tinta);border-radius:999px;padding:8px 16px}
+.btn-sacola b{font-weight:600;min-width:1ch}
+
+/* hero */
+.hero{background:var(--ceu);overflow:hidden;position:relative}
+.hero-nome{font-stretch:125%;font-weight:200;font-size:clamp(64px,17.2vw,250px);line-height:.82;letter-spacing:.04em;text-align:center;padding-top:clamp(28px,5vw,56px);color:var(--tinta);user-select:none}
+.hero-grade{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,28px);align-items:end;margin-top:clamp(-46px,-3.6vw,-18px);position:relative}
+.hero-grade figure{position:relative}
+.hero-grade figure:nth-child(1){transform:translateY(-6%)}
+.hero-grade figure:nth-child(3){transform:translateY(-12%)}
+.hero-grade img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.hero-grade figcaption{font-size:13px;margin-top:8px;color:var(--tinta-2)}
+.hero-base{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:26px 0 40px;flex-wrap:wrap}
+.hero-base p{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.1;max-width:20ch}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;text-decoration:none;border-radius:999px;padding:14px 26px;border:1px solid var(--tinta);transition:background .2s,color .2s}
+.btn.cheio{background:var(--tinta);color:var(--branco)}
+.btn.cheio:hover{background:var(--tinta-2);border-color:var(--tinta-2)}
+.btn:not(.cheio):hover{background:var(--tinta);color:var(--branco)}
+
+/* manifesto: Strong. Delicate. Calm. */
+.manifesto{padding:88px 0 24px}
+.manifesto h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1.05;max-width:22ch}
+.linhas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-top:1px solid var(--linha)}
+.linha-item{padding:28px 28px 32px 0;text-align:left;border-right:1px solid var(--linha);display:grid;gap:10px;align-content:start}
+.linha-item + .linha-item{padding-left:28px}
+.linha-item:last-child{border-right:0}
+.linha-item svg{width:64px;height:30px;stroke:var(--tinta);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.linha-item strong{font-stretch:112%;font-weight:500;font-size:22px}
+.linha-item span{color:var(--tinta-2);font-size:15px;max-width:30ch}
+.linha-item .ver{font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+.linha-item[aria-pressed="true"] strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* catálogo */
+.colecao{padding:56px 0 96px}
+.colecao-topo{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.colecao-topo h2{font-stretch:112%;font-weight:400;font-size:clamp(28px,3vw,38px)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--linha)}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 22px}
+.peca{display:grid;gap:10px;align-content:start}
+.peca .foto{background:var(--ceu);overflow:hidden;aspect-ratio:3/4}
+.peca .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.peca:hover .foto img{transform:scale(1.035)}
+.peca h3{font-weight:500;font-size:16px;line-height:1.3}
+.peca p{font-size:14px;color:var(--tinta-2)}
+.tamanhos{display:flex;gap:6px;flex-wrap:wrap}
+.tamanhos button{min-width:38px;height:34px;font-size:13px;border:1px solid var(--linha);border-radius:6px;padding:0 6px}
+.tamanhos button[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:var(--branco)}
+.add{justify-self:start;font-size:14px;font-weight:500;padding:9px 0;border-bottom:1px solid var(--tinta)}
+.add:disabled{opacity:.35;cursor:not-allowed;border-color:transparent}
+.add.ok{color:#1f6b43;border-color:#1f6b43}
+
+/* faixa editorial */
+.editorial{display:grid;grid-template-columns:1fr 1fr;background:var(--nevoa)}
+.editorial img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.editorial div{padding:clamp(32px,6vw,90px);display:grid;align-content:center;gap:20px}
+.editorial h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(40px,5.4vw,78px);line-height:1}
+.editorial p{max-width:40ch;color:var(--tinta-2)}
+
+/* atacado */
+.atacado{background:var(--tinta);color:var(--nevoa);padding:96px 0}
+.atacado .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+.atacado h2{font-stretch:118%;font-weight:300;font-size:clamp(34px,4.2vw,56px);line-height:1.02}
+.atacado .intro{margin-top:20px;max-width:44ch;color:#B8C6D1}
+.passos{list-style:none;margin-top:40px;display:grid;gap:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:18px 0;border-top:1px solid rgba(230,240,244,.18)}
+.passos li::before{content:counter(p);font-family:var(--serif);font-size:28px;line-height:1;color:var(--ceu)}
+.passos b{display:block;font-weight:500;color:var(--branco)}
+.passos span{font-size:15px;color:#B8C6D1}
+.form-atacado{background:var(--branco);color:var(--tinta);padding:32px;border-radius:4px;display:grid;gap:16px}
+.form-atacado h3{font-stretch:112%;font-weight:500;font-size:22px}
+.form-atacado p{font-size:14px;color:var(--tinta-2);margin-top:-6px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:inherit;font-weight:400;font-size:15px;padding:12px 14px;border:1px solid var(--linha);border-radius:4px;background:#fff;color:var(--tinta);width:100%}
+textarea{resize:vertical;min-height:84px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* loja e envios */
+.loja{padding:96px 0}
+.loja .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.loja h2{font-stretch:112%;font-weight:400;font-size:clamp(28px,3vw,38px);grid-column:1/-1}
+.loja h3{font-weight:500;font-size:17px;margin-bottom:8px}
+.loja p,.loja li{color:var(--tinta-2);font-size:15px}
+.loja ul{list-style:none;display:grid;gap:4px}
+.loja a.link{display:inline-block;margin-top:12px;font-size:14px;text-underline-offset:4px}
+
+footer{border-top:1px solid var(--linha);padding:40px 0 48px;font-size:14px;color:var(--tinta-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .marca{font-size:16px;color:var(--tinta);margin:0}
+footer nav{display:flex;gap:20px}
+
+/* sacola */
+dialog.sacola{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100%);border:0;padding:0;background:var(--branco);color:var(--tinta)}
+dialog.sacola::backdrop{background:rgba(15,29,42,.45)}
+dialog.sacola[open]{animation:entra .28s ease}
+@keyframes entra{from{transform:translateX(40px);opacity:0}}
+.sacola-in{display:flex;flex-direction:column;height:100%}
+.sacola-topo{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--linha)}
+.sacola-topo h2{font-stretch:112%;font-weight:500;font-size:20px}
+.fechar{font-size:26px;line-height:1;width:40px;height:40px}
+.itens{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linha)}
+.item img{width:64px;height:84px;object-fit:cover;background:var(--ceu)}
+.item b{font-weight:500;font-size:15px;display:block}
+.item small{color:var(--tinta-2);font-size:13px}
+.qtd{display:flex;align-items:center;border:1px solid var(--linha);border-radius:999px}
+.qtd button{width:30px;height:30px;font-size:16px}
+.qtd span{min-width:18px;text-align:center;font-size:14px}
+.vazio{padding:48px 0;color:var(--tinta-2);text-align:center}
+.vazio button{margin-top:16px}
+.sacola-base{padding:20px 24px 24px;border-top:1px solid var(--linha);display:grid;gap:14px}
+.modo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linha);border-radius:999px;padding:3px}
+.modo button{padding:9px;border-radius:999px;font-size:14px}
+.modo button[aria-pressed="true"]{background:var(--tinta);color:var(--branco)}
+.sacola-base .nota{font-size:13px;color:var(--tinta-2)}
+.sacola-base .btn{width:100%}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tinta);color:var(--branco);padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .grade{grid-template-columns:repeat(3,1fr)}
+  .atacado .wrap{grid-template-columns:1fr;gap:44px}
+  .loja .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .topo nav{display:none}
+  .grade{grid-template-columns:repeat(2,1fr);gap:28px 14px}
+  .hero-grade{grid-template-columns:1fr 1fr;margin-top:18px}
+  .hero-grade figure:nth-child(1),.hero-grade figure:nth-child(3){transform:none}
+  .hero-grade figure:nth-child(3){display:none}
+
+  .linhas{grid-template-columns:1fr}
+  .linha-item,.linha-item + .linha-item{padding:22px 0;border-right:0;border-bottom:1px solid var(--linha)}
+  .editorial{grid-template-columns:1fr}
+  .loja .wrap{grid-template-columns:1fr}
+  .duas{grid-template-columns:1fr}
+  .form-atacado{padding:24px}
+  .tamanhos button{min-width:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Demonstração de proposta de site. Não é o site oficial da Cairos.</div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#">CAIROS</a>
+    <nav aria-label="Principal">
+      <a href="#colecao">Coleção</a>
+      <a href="#atacado">Atacado</a>
+      <a href="#loja">Loja e envios</a>
+    </nav>
+    <button class="btn-sacola" id="abrir-sacola" aria-label="Abrir sacola">Sacola <b id="contador">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="Apresentação">
+  <div class="wrap">
+    <h1 class="hero-nome" aria-label="Cairos">CAIROS</h1>
+    <div class="hero-grade">
+      <figure><img src="fotos/calca-roma.jpg" alt="Homem com camiseta azul-marinho e calça Roma Comfort cinza" fetchpriority="high"><figcaption>Calça Roma Comfort</figcaption></figure>
+      <figure><img src="fotos/short-jeri-foto.jpg" alt="Homem em pose de equilíbrio usando o Short Jeri azul-marinho"><figcaption>Short Jeri</figcaption></figure>
+      <figure><img src="fotos/camisa-linho.jpg" alt="Detalhe da camisa de linho branca"><figcaption>Camisa de linho</figcaption></figure>
+    </div>
+    <div class="hero-base">
+      <p>Design brasileiro, fabricação própria. Do treino ao jantar.</p>
+      <div class="acoes">
+        <a class="btn cheio" href="#colecao">Ver a coleção</a>
+        <a class="btn" href="#atacado">Comprar no atacado</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <h2>Três jeitos de vestir o mesmo homem.</h2>
+    <div class="linhas" role="group" aria-label="Linhas da coleção">
+      <button class="linha-item" data-filtro="treino" aria-pressed="false">
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 26 L18 10 L26 18 L36 6 L50 20 L56 15 L62 22"/></svg>
+        <strong>Strong.</strong>
+        <span>Shorts e camisetas em poliamida, leves e com recorte para o treino.</span>
+        <span class="ver">Ver peças de treino</span>
+      </button>
+      <button class="linha-item" data-filtro="verao" aria-pressed="false">
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M32 28 C32 18 30 12 22 8 C16 5 10 6 6 9 C12 13 20 14 30 15"/><path d="M33 24 C36 14 42 9 52 8 C56 8 59 9 60 11 C54 15 44 17 34 17"/><circle cx="36" cy="5" r="2.4"/></svg>
+        <strong>Delicate.</strong>
+        <span>Linho, tecidos frescos e o tênis de couro da coleção verão.</span>
+        <span class="ver">Ver coleção verão</span>
+      </button>
+      <button class="linha-item" data-filtro="comfort" aria-pressed="false">
+        <svg viewBox="0 0 64 30" aria-hidden="true"><path d="M2 24 C12 24 14 8 26 8 C34 8 36 16 32 18 C28 20 26 14 30 12 C40 8 46 24 62 24"/></svg>
+        <strong>Calm.</strong>
+        <span>Alfaiataria confortável, bermudas e o mocassim para o dia a dia.</span>
+        <span class="ver">Ver linha comfort</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="colecao" id="colecao">
+  <div class="wrap">
+    <div class="colecao-topo">
+      <h2>Coleção</h2>
+      <div class="filtros" role="group" aria-label="Filtrar coleção">
+        <button data-filtro="tudo" aria-pressed="true">Tudo</button>
+        <button data-filtro="treino" aria-pressed="false">Treino</button>
+        <button data-filtro="verao" aria-pressed="false">Verão</button>
+        <button data-filtro="comfort" aria-pressed="false">Comfort</button>
+      </div>
+    </div>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="editorial" aria-label="Nova coleção">
+  <img src="fotos/nova-colecao.jpg" alt="Tênis de couro azul-marinho sobre uma cadeira de madeira, coleção verão 2026" loading="lazy">
+  <div>
+    <h2>verão clássico, nova coleção 2026</h2>
+    <p>Couro, linho e cores de mar. A coleção que chegou para os dias quentes do Sertão, pensada para quem se veste bem sem esforço.</p>
+    <a class="btn cheio" href="#colecao" data-ir="verao" style="justify-self:start">Ver coleção verão</a>
+  </div>
+</section>
+
+<section class="atacado" id="atacado">
+  <div class="wrap">
+    <div>
+      <h2>Revenda Cairos na sua loja.</h2>
+      <p class="intro">A gente fabrica as próprias peças, então o atacado sai direto da produção. Lojistas de qualquer cidade podem comprar.</p>
+      <ol class="passos">
+        <li><div><b>Monte sua lista</b><span>Escolha as peças e os tamanhos aqui no site, na opção atacado da sacola.</span></div></li>
+        <li><div><b>Envie para o atacado</b><span>O pedido chega direto no WhatsApp da equipe de atacado.</span></div></li>
+        <li><div><b>Receba tabela e frete</b><span>A equipe responde com preços de atacado, pedido mínimo e o envio para sua cidade.</span></div></li>
+      </ol>
+    </div>
+    <form class="form-atacado" id="form-atacado">
+      <h3>Quero ser revendedor</h3>
+      <p>Preencha e fale direto com o atacado pelo WhatsApp.</p>
+      <div class="duas">
+        <label>Seu nome<input name="nome" required autocomplete="name"></label>
+        <label>Cidade e estado<input name="cidade" required placeholder="Ex.: Petrolina, PE"></label>
+      </div>
+      <label>Nome da loja<input name="loja" placeholder="Se já tiver loja"></label>
+      <label>Você já vende moda masculina?
+        <select name="vende"><option>Sim, tenho loja física</option><option>Sim, vendo pelo Instagram</option><option>Ainda não, quero começar</option></select>
+      </label>
+      <label>Mensagem<textarea name="msg" placeholder="Quais peças te interessam?"></textarea></label>
+      <button class="btn cheio" type="submit">Falar com o atacado</button>
+    </form>
+  </div>
+</section>
+
+<section class="loja" id="loja">
+  <div class="wrap">
+    <h2>Loja e envios</h2>
+    <div>
+      <h3>Loja em Paulo Afonso</h3>
+      <p>Av. Getúlio Vargas, 421, Centro<br>Paulo Afonso, BA</p>
+      <a class="link" href="https://maps.google.com/maps?cid=14849703002395963274" target="_blank" rel="noopener">Abrir no Google Maps</a>
+    </div>
+    <div>
+      <h3>Horário</h3>
+      <ul><li>Segunda a sexta: 8h30 às 18h30</li><li>Sábado: 9h às 15h</li><li>Domingo: fechado</li></ul>
+    </div>
+    <div>
+      <h3>Envios para todo lugar</h3>
+      <p>Não está em Paulo Afonso? Monte sua sacola e finalize pelo WhatsApp. A equipe combina o frete e envia para sua cidade.</p>
+      <a class="link" href="https://wa.me/5575991416023" target="_blank" rel="noopener">WhatsApp (75) 99141-6023</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="marca">CAIROS</span>
+    <nav aria-label="Redes">
+      <a href="https://www.instagram.com/usecairos/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://wa.me/5575991416023" target="_blank" rel="noopener">Atendimento</a>
+      <a href="https://wa.me/5575992092220" target="_blank" rel="noopener">Atacado</a>
+    </nav>
+    <span>Site feito por Lenilton</span>
+  </div>
+</footer>
+
+<dialog class="sacola" id="sacola" aria-labelledby="titulo-sacola">
+  <div class="sacola-in">
+    <div class="sacola-topo">
+      <h2 id="titulo-sacola">Sua sacola</h2>
+      <button class="fechar" id="fechar-sacola" aria-label="Fechar sacola">×</button>
+    </div>
+    <div class="itens" id="itens"></div>
+    <div class="sacola-base" id="sacola-base">
+      <div class="modo" role="group" aria-label="Tipo de compra">
+        <button data-modo="varejo" aria-pressed="true">Varejo</button>
+        <button data-modo="atacado" aria-pressed="false">Atacado</button>
+      </div>
+      <p class="nota" id="nota-modo">Você finaliza com o atendimento pelo WhatsApp, que confirma preço, pagamento e entrega.</p>
+      <a class="btn cheio" id="finalizar" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const ZAP = {varejo:"5575991416023", atacado:"5575992092220"};
+const ROUPA = ["P","M","G","GG"], PE = ["38","39","40","41","42","43","44"];
+const PECAS = [
+  {id:"velo", nome:"Camiseta Velo", linha:"treino", foto:"camiseta-velo", desc:"Malha leve com logo discreto no peito.", tam:ROUPA},
+  {id:"conforto", nome:"Short Conforto", linha:"treino", foto:"short-conforto", desc:"Recorte lateral, liberdade o dia inteiro.", tam:ROUPA},
+  {id:"poliamida", nome:"Short Poliamida", linha:"treino", foto:"poliamida", desc:"Tecido ultraleve e super confortável.", tam:ROUPA},
+  {id:"sage", nome:"Short Sálvia", linha:"treino", foto:"short-sage", desc:"Cordão contrastante e abertura lateral.", tam:ROUPA},
+  {id:"dry", nome:"Camiseta Treino", linha:"treino", foto:"treino", desc:"Para quem quer elevar o treino.", tam:ROUPA},
+  {id:"linho", nome:"Camisa de Linho", linha:"verao", foto:"camisa-linho", desc:"Conforto elegante para o verão.", tam:ROUPA},
+  {id:"jeri", nome:"Short Jeri", linha:"verao", foto:"short-jeri-foto", desc:"Do mar à cidade, com cordão de algodão.", tam:ROUPA},
+  {id:"tenis", nome:"Tênis Clássico de Couro", linha:"verao", foto:"tenis-couro", desc:"Couro azul-marinho e sola off-white.", tam:PE},
+  {id:"roma", nome:"Calça Roma Comfort", linha:"comfort", foto:"calca-roma", desc:"Alfaiataria com elasticidade de moletom.", tam:["38","40","42","44","46"]},
+  {id:"motion", nome:"Bermuda Motion", linha:"comfort", foto:"bermuda-motion", desc:"Caimento reto e bolsos fundos.", tam:ROUPA},
+  {id:"mocassim", nome:"Mocassim Camurça", linha:"comfort", foto:"mocassim", desc:"Camurça caramelo e sola leve.", tam:PE},
+  {id:"base", nome:"Conjunto Básico", linha:"comfort", foto:"strong-calm", desc:"Camiseta preta e short cinza, prontos.", tam:ROUPA}
+];
+
+const $ = s => document.querySelector(s);
+const grade = $("#grade");
+let sacola = [], modo = "varejo";
+
+function card(p){
+  const el = document.createElement("article");
+  el.className = "peca"; el.dataset.linha = p.linha;
+  el.innerHTML = `
+    <div class="foto"><img src="fotos/${p.foto}.jpg" alt="${p.nome}" loading="lazy"></div>
+    <h3>${p.nome}</h3>
+    <p>${p.desc}</p>
+    <div class="tamanhos" role="group" aria-label="Tamanho de ${p.nome}">
+      ${p.tam.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join("")}
+    </div>
+    <button class="add" type="button" disabled>Escolha o tamanho</button>`;
+  const add = el.querySelector(".add");
+  let tam = null;
+  el.querySelectorAll(".tamanhos button").forEach(b=>b.addEventListener("click",()=>{
+    el.querySelectorAll(".tamanhos button").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); tam = b.textContent;
+    add.disabled = false; add.classList.remove("ok"); add.textContent = "Adicionar à sacola";
+  }));
+  add.addEventListener("click",()=>{
+    const ex = sacola.find(i=>i.id===p.id && i.tam===tam);
+    ex ? ex.qtd++ : sacola.push({id:p.id, nome:p.nome, foto:p.foto, tam, qtd:1});
+    add.classList.add("ok"); add.textContent = "Na sacola";
+    atualizar(); aviso(`${p.nome} (${tam}) adicionado à sacola`);
+  });
+  return el;
+}
+PECAS.forEach(p=>grade.appendChild(card(p)));
+
+function filtrar(f){
+  document.querySelectorAll(".filtros button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.filtro===f));
+  document.querySelectorAll(".linha-item").forEach(b=>b.setAttribute("aria-pressed", b.dataset.filtro===f));
+  grade.querySelectorAll(".peca").forEach(c=>c.hidden = !(f==="tudo" || c.dataset.linha===f));
+}
+document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>filtrar(b.dataset.filtro)));
+document.querySelectorAll(".linha-item, [data-ir]").forEach(b=>b.addEventListener("click",e=>{
+  const f = b.dataset.filtro || b.dataset.ir; filtrar(f);
+  if (b.tagName==="BUTTON"){ document.getElementById("colecao").scrollIntoView(); }
+}));
+
+function mensagem(){
+  const linhas = sacola.map(i=>`• ${i.qtd}x ${i.nome}, tamanho ${i.tam}`).join("\n");
+  return modo==="atacado"
+    ? `Olá, Cairos! Quero fazer um pedido no atacado:\n\n${linhas}\n\nPode me passar a tabela de preços, o pedido mínimo e o frete?`
+    : `Olá, Cairos! Vi no site e quero estas peças:\n\n${linhas}\n\nTem disponível? Como faço para pagar e receber?`;
+}
+function atualizar(){
+  const n = sacola.reduce((s,i)=>s+i.qtd,0);
+  $("#contador").textContent = n;
+  const box = $("#itens");
+  $("#sacola-base").hidden = !n;
+  if (!n){
+    box.innerHTML = `<div class="vazio"><p>Sua sacola está vazia. Escolha um tamanho nas peças e adicione aqui.</p><button class="btn" type="button" id="ir-colecao">Ver a coleção</button></div>`;
+    $("#ir-colecao").onclick = ()=>{ $("#sacola").close(); document.getElementById("colecao").scrollIntoView(); };
+    return;
+  }
+  box.innerHTML = sacola.map((i,k)=>`
+    <div class="item">
+      <img src="fotos/${i.foto}.jpg" alt="">
+      <div><b>${i.nome}</b><small>Tamanho ${i.tam}</small></div>
+      <div class="qtd"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><span>${i.qtd}</span><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div>
+    </div>`).join("");
+  box.querySelectorAll(".qtd button").forEach(b=>b.onclick=()=>{
+    const it = sacola[+b.dataset.k]; it.qtd += +b.dataset.d;
+    if (it.qtd<1) sacola.splice(+b.dataset.k,1);
+    atualizar();
+  });
+  $("#finalizar").href = `https://wa.me/${ZAP[modo]}?text=${encodeURIComponent(mensagem())}`;
+}
+document.querySelectorAll(".modo button").forEach(b=>b.addEventListener("click",()=>{
+  modo = b.dataset.modo;
+  document.querySelectorAll(".modo button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  $("#nota-modo").textContent = modo==="atacado"
+    ? "O pedido vai para a equipe de atacado, que responde com tabela de preços, pedido mínimo e frete."
+    : "Você finaliza com o atendimento pelo WhatsApp, que confirma preço, pagamento e entrega.";
+  atualizar();
+}));
+$("#abrir-sacola").onclick = ()=>{ atualizar(); $("#sacola").showModal(); };
+$("#fechar-sacola").onclick = ()=>$("#sacola").close();
+$("#sacola").addEventListener("click",e=>{ if(e.target.id==="sacola") e.target.close(); });
+
+$("#form-atacado").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const txt = `Olá! Tenho interesse em revender Cairos.\n\nNome: ${d.get("nome")}\nCidade: ${d.get("cidade")}${d.get("loja")?`\nLoja: ${d.get("loja")}`:""}\nSituação: ${d.get("vende")}${d.get("msg")?`\n\n${d.get("msg")}`:""}`;
+  window.open(`https://wa.me/${ZAP.atacado}?text=${encodeURIComponent(txt)}`,"_blank","noopener");
+});
+
+let tt;
+function aviso(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
+atualizar();
+</script>
+</body>
+</html>
