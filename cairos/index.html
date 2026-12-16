@@ -44,12 +44,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* hero */
 .hero{background:var(--ceu);overflow:hidden;position:relative}
 .hero-nome{font-stretch:125%;font-weight:200;font-size:clamp(64px,17.2vw,250px);line-height:.82;letter-spacing:.04em;text-align:center;padding-top:clamp(28px,5vw,56px);color:var(--tinta);user-select:none}
-.hero-grade{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,28px);align-items:end;margin-top:clamp(-46px,-3.6vw,-18px);position:relative}
-.hero-grade figure{position:relative}
-.hero-grade figure:nth-child(1){transform:translateY(-6%)}
-.hero-grade figure:nth-child(3){transform:translateY(-12%)}
-.hero-grade img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.hero-grade figcaption{font-size:13px;margin-top:8px;color:var(--tinta-2)}
+/* roda: as fotos giram em volta, como uma roda gigante deitada */
+.roda-palco{--w:190px;--n:10;--r:calc(var(--w) * 1.54 + 120px);height:calc(var(--w) * 2.15);perspective:1600px;perspective-origin:50% 0%;margin-top:clamp(8px,1.5vw,20px);position:relative;touch-action:pan-y;cursor:grab}
+.roda-palco:active{cursor:grabbing}
+.roda{position:absolute;left:50%;top:16%;width:var(--w);aspect-ratio:3/4;margin-left:calc(var(--w) / -2);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -0.35)) rotateX(-11deg) rotateY(var(--giro,0deg))}
+.roda figure{position:absolute;inset:0;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r));backface-visibility:visible}
+.roda img{width:100%;height:100%;object-fit:cover;box-shadow:0 18px 30px -18px rgba(15,29,42,.45)}
+.roda-palco::after{content:"";position:absolute;left:50%;bottom:2%;width:min(760px,90%);height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(15,29,42,.22),transparent);pointer-events:none}
 .hero-base{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:26px 0 40px;flex-wrap:wrap}
 .hero-base p{font-family:var(--serif);font-size:clamp(26px,3.2vw,40px);line-height:1.1;max-width:20ch}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
@@ -168,9 +169,7 @@ dialog.sacola[open]{animation:entra .28s ease}
 @media (max-width:720px){
   .topo nav{display:none}
   .grade{grid-template-columns:repeat(2,1fr);gap:28px 14px}
-  .hero-grade{grid-template-columns:1fr 1fr;margin-top:18px}
-  .hero-grade figure:nth-child(1),.hero-grade figure:nth-child(3){transform:none}
-  .hero-grade figure:nth-child(3){display:none}
+  .roda-palco{--w:112px;--r:calc(var(--w) * 1.54 + 34px);height:calc(var(--w) * 2.5);perspective:900px}
 
   .linhas{grid-template-columns:1fr}
   .linha-item,.linha-item + .linha-item{padding:22px 0;border-right:0;border-bottom:1px solid var(--linha)}
@@ -204,10 +203,19 @@ dialog.sacola[open]{animation:entra .28s ease}
 <section class="hero" aria-label="Apresentação">
   <div class="wrap">
     <h1 class="hero-nome" aria-label="Cairos">CAIROS</h1>
-    <div class="hero-grade">
-      <figure><img src="fotos/calca-roma.jpg" alt="Homem com camiseta azul-marinho e calça Roma Comfort cinza" fetchpriority="high"><figcaption>Calça Roma Comfort</figcaption></figure>
-      <figure><img src="fotos/short-jeri-foto.jpg" alt="Homem em pose de equilíbrio usando o Short Jeri azul-marinho"><figcaption>Short Jeri</figcaption></figure>
-      <figure><img src="fotos/camisa-linho.jpg" alt="Detalhe da camisa de linho branca"><figcaption>Camisa de linho</figcaption></figure>
+    <div class="roda-palco" id="roda-palco" aria-label="Fotos da coleção girando">
+      <div class="roda" id="roda">
+        <figure style="--i:0"><img src="fotos/camiseta-velo.jpg" alt="Camiseta Velo"></figure>
+        <figure style="--i:1"><img src="fotos/calca-roma.jpg" alt="Calça Roma Comfort"></figure>
+        <figure style="--i:2"><img src="fotos/short-conforto.jpg" alt="Short Conforto"></figure>
+        <figure style="--i:3"><img src="fotos/camisa-linho.jpg" alt="Camisa de linho"></figure>
+        <figure style="--i:4"><img src="fotos/short-jeri-foto.jpg" alt="Short Jeri"></figure>
+        <figure style="--i:5"><img src="fotos/mocassim.jpg" alt="Mocassim de camurça"></figure>
+        <figure style="--i:6"><img src="fotos/poliamida.jpg" alt="Short de poliamida"></figure>
+        <figure style="--i:7"><img src="fotos/bermuda-motion.jpg" alt="Bermuda Motion"></figure>
+        <figure style="--i:8"><img src="fotos/tenis-couro.jpg" alt="Tênis de couro"></figure>
+        <figure style="--i:9"><img src="fotos/strong-calm.jpg" alt="Camiseta e short Cairos"></figure>
+      </div>
     </div>
     <div class="hero-base">
       <p>Design brasileiro, fabricação própria. Do treino ao jantar.</p>
@@ -462,6 +470,26 @@ $("#form-atacado").addEventListener("submit",e=>{
 let tt;
 function aviso(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("on"),2200); }
 atualizar();
+
+// roda gigante deitada: gira sozinha, para com o mouse em cima e dá para arrastar
+(function(){
+  const palco = $("#roda-palco"), roda = $("#roda"), figs = [...roda.children];
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let giro = 0, vel = calmo ? 0 : 0.09, parado = false, arrastando = false, x0 = 0, g0 = 0, ultimo = performance.now();
+  function quadro(t){
+    const dt = Math.min(t - ultimo, 50); ultimo = t;
+    if (!parado && !arrastando) giro -= vel * dt * 0.25;
+    roda.style.setProperty("--giro", giro + "deg");
+    figs.forEach((f,i)=>{ const c = Math.cos((i * 36 + giro) * Math.PI / 180); f.style.filter = `brightness(${0.62 + 0.38 * (c + 1) / 2}) saturate(${0.7 + 0.3 * (c + 1) / 2})`; });
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+  palco.addEventListener("mouseenter", ()=>parado = true);
+  palco.addEventListener("mouseleave", ()=>parado = false);
+  palco.addEventListener("pointerdown", e=>{ arrastando = true; x0 = e.clientX; g0 = giro; palco.setPointerCapture(e.pointerId); });
+  palco.addEventListener("pointermove", e=>{ if (arrastando) giro = g0 + (e.clientX - x0) * 0.3; });
+  ["pointerup","pointercancel"].forEach(ev=>palco.addEventListener(ev, e=>{ arrastando = false; if (e.pointerType !== "mouse") parado = false; }));
+})();
 </script>
 </body>
 </html>
