@@ -45,6 +45,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .topo nav{display:flex;gap:26px;font-size:14px}
 .topo nav a{text-decoration:none;opacity:.75}
 .topo nav a:hover{opacity:1}
+.btn-insta{display:flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;padding:8px 4px}
+.btn-insta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.btn-insta:hover span{text-decoration:underline;text-underline-offset:4px}
 .btn-sacola{display:flex;align-items:center;gap:8px;font-size:14px;border:1px solid var(--tinta);border-radius:999px;padding:8px 16px}
 .btn-sacola b{font-weight:600;min-width:1ch}
 
@@ -191,6 +194,9 @@ dialog.sacola[open]{animation:entra .28s ease}
 }
 @media (max-width:720px){
   .topo nav{display:none}
+  .topo .wrap{gap:12px}
+  .btn-insta span{display:none}
+  .btn-insta svg{width:24px;height:24px}
   .grade{grid-template-columns:repeat(2,1fr);gap:28px 14px}
   .roda-palco{--w:112px;--r:calc(var(--w) * 1.54 + 34px);height:calc(var(--w) * 2.95);perspective:900px}
 
@@ -218,6 +224,7 @@ dialog.sacola[open]{animation:entra .28s ease}
       <a href="#atacado">Atacado</a>
       <a href="#loja">Loja e envios</a>
     </nav>
+    <a class="btn-insta" href="https://www.instagram.com/usecairos/" target="_blank" rel="noopener" aria-label="Instagram da Cairos, @usecairos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>@usecairos</span></a>
     <button class="btn-sacola" id="abrir-sacola" aria-label="Abrir sacola">Sacola <b id="contador">0</b></button>
   </div>
 </header>
