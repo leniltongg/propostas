@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sub-cat{text-align:center;color:var(--suave);margin-top:4px;min-height:1.6em}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px;margin-top:34px}
 .peca{display:grid;gap:12px;align-content:start}
-.peca .foto{position:relative;aspect-ratio:4/3;background:var(--carvao);border:1px solid rgba(212,174,104,.12);overflow:hidden;cursor:zoom-in}
+.peca .foto{position:relative;aspect-ratio:4/5;background:var(--carvao);border:1px solid rgba(212,174,104,.12);overflow:hidden;cursor:zoom-in}
 .peca .foto img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
 .peca .foto:hover img{transform:scale(1.04)}
 .peca .foto:hover{border-color:var(--linha)}
@@ -160,8 +160,8 @@ dialog.janela[open]{animation:surge .3s ease}
 
 <nav class="barra" aria-label="Categorias">
   <div class="wrap abas" role="group">
-    <button class="aba" data-cat="todos" aria-pressed="true">Todos <small>11</small></button>
-    <button class="aba" data-cat="1" aria-pressed="false">Correntes <small>1</small></button><button class="aba" data-cat="2" aria-pressed="false">Pulseiras <small>0</small></button><button class="aba" data-cat="3" aria-pressed="false">Pingentes <small>5</small></button><button class="aba" data-cat="4" aria-pressed="false">Correntes personalizadas <small>5</small></button>
+    <button class="aba" data-cat="todos" aria-pressed="true">Todos <small>28</small></button>
+    <button class="aba" data-cat="1" aria-pressed="false">Correntes <small>9</small></button><button class="aba" data-cat="2" aria-pressed="false">Pulseiras <small>2</small></button><button class="aba" data-cat="3" aria-pressed="false">Pingentes <small>12</small></button><button class="aba" data-cat="4" aria-pressed="false">Correntes personalizadas <small>5</small></button>
   </div>
 </nav>
 
@@ -170,29 +170,59 @@ dialog.janela[open]{animation:surge .3s ease}
   <p class="sub-cat" id="sub-cat">Toque na peça para ver de perto.</p>
   <div class="grade" id="grade">
     
-    <article class="peca" data-cat="4" data-id="11" data-nome="Medalha com foto e coração cravejado" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/11.jpg">
-      <button class="foto" type="button" aria-label="Ver Medalha com foto e coração cravejado de perto">
-        <img src="fotos/11.jpg" alt="Medalha com foto e coração cravejado" loading="lazy">
-        
+    <article class="peca" data-cat="3" data-id="20" data-nome="Coração vazado cravejado" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/20.jpg">
+      <button class="foto" type="button" aria-label="Ver Coração vazado cravejado de perto">
+        <img src="fotos/20.jpg" alt="Coração vazado cravejado" loading="lazy">
+        <span class="selo">Destaque</span>
       </button>
-      <h3>Medalha com foto e coração cravejado</h3>
-      <p>Corrente personalizada</p>
-      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
+      <h3>Coração vazado cravejado</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
-    <article class="peca" data-cat="4" data-id="9" data-nome="Escapulário com nome e foto" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/9.jpg">
-      <button class="foto" type="button" aria-label="Ver Escapulário com nome e foto de perto">
-        <img src="fotos/9.jpg" alt="Escapulário com nome e foto" loading="lazy">
-        
+    <article class="peca" data-cat="2" data-id="11" data-nome="Pulseira grumet dupla" data-desc="Pulseira" data-catnome="Pulseiras" data-pers="0" data-foto="fotos/11.jpg">
+      <button class="foto" type="button" aria-label="Ver Pulseira grumet dupla de perto">
+        <img src="fotos/11.jpg" alt="Pulseira grumet dupla" loading="lazy">
+        <span class="selo">Destaque</span>
       </button>
-      <h3>Escapulário com nome e foto</h3>
-      <p>Corrente personalizada</p>
-      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
+      <h3>Pulseira grumet dupla</h3>
+      <p>Pulseira</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
-    <article class="peca" data-cat="4" data-id="10" data-nome="Coração com foto" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/10.jpg">
+    <article class="peca" data-cat="1" data-id="5" data-nome="Escapulário sagrado coração" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/5.jpg">
+      <button class="foto" type="button" aria-label="Ver Escapulário sagrado coração de perto">
+        <img src="fotos/5.jpg" alt="Escapulário sagrado coração" loading="lazy">
+        <span class="selo">Destaque</span>
+      </button>
+      <h3>Escapulário sagrado coração</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="3" data-nome="Conjunto bizantina corrente e pulseira" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/3.jpg">
+      <button class="foto" type="button" aria-label="Ver Conjunto bizantina corrente e pulseira de perto">
+        <img src="fotos/3.jpg" alt="Conjunto bizantina corrente e pulseira" loading="lazy">
+        <span class="selo">Destaque</span>
+      </button>
+      <h3>Conjunto bizantina corrente e pulseira</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="2" data-nome="Corrente cartier com cruz" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/2.jpg">
+      <button class="foto" type="button" aria-label="Ver Corrente cartier com cruz de perto">
+        <img src="fotos/2.jpg" alt="Corrente cartier com cruz" loading="lazy">
+        <span class="selo">Destaque</span>
+      </button>
+      <h3>Corrente cartier com cruz</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="4" data-id="27" data-nome="Coração com foto" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/27.jpg">
       <button class="foto" type="button" aria-label="Ver Coração com foto de perto">
-        <img src="fotos/10.jpg" alt="Coração com foto" loading="lazy">
+        <img src="fotos/27.jpg" alt="Coração com foto" loading="lazy">
         
       </button>
       <h3>Coração com foto</h3>
@@ -200,29 +230,29 @@ dialog.janela[open]{animation:surge .3s ease}
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
     </article>
     
-    <article class="peca" data-cat="4" data-id="8" data-nome="Coração gravado frente e verso" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/8.jpg">
-      <button class="foto" type="button" aria-label="Ver Coração gravado frente e verso de perto">
-        <img src="fotos/8.jpg" alt="Coração gravado frente e verso" loading="lazy">
+    <article class="peca" data-cat="4" data-id="28" data-nome="Medalha com foto e coração cravejado" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/28.jpg">
+      <button class="foto" type="button" aria-label="Ver Medalha com foto e coração cravejado de perto">
+        <img src="fotos/28.jpg" alt="Medalha com foto e coração cravejado" loading="lazy">
         
       </button>
-      <h3>Coração gravado frente e verso</h3>
+      <h3>Medalha com foto e coração cravejado</h3>
       <p>Corrente personalizada</p>
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
     </article>
     
-    <article class="peca" data-cat="3" data-id="6" data-nome="Medalha redonda" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/6.jpg">
-      <button class="foto" type="button" aria-label="Ver Medalha redonda de perto">
-        <img src="fotos/6.jpg" alt="Medalha redonda" loading="lazy">
+    <article class="peca" data-cat="4" data-id="26" data-nome="Escapulário com nome e foto" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/26.jpg">
+      <button class="foto" type="button" aria-label="Ver Escapulário com nome e foto de perto">
+        <img src="fotos/26.jpg" alt="Escapulário com nome e foto" loading="lazy">
         
       </button>
-      <h3>Medalha redonda</h3>
-      <p>Pingente</p>
-      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+      <h3>Escapulário com nome e foto</h3>
+      <p>Corrente personalizada</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
     </article>
     
-    <article class="peca" data-cat="4" data-id="7" data-nome="Placa gravada frente e verso" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/7.jpg">
+    <article class="peca" data-cat="4" data-id="24" data-nome="Placa gravada frente e verso" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/24.jpg">
       <button class="foto" type="button" aria-label="Ver Placa gravada frente e verso de perto">
-        <img src="fotos/7.jpg" alt="Placa gravada frente e verso" loading="lazy">
+        <img src="fotos/24.jpg" alt="Placa gravada frente e verso" loading="lazy">
         
       </button>
       <h3>Placa gravada frente e verso</h3>
@@ -230,9 +260,89 @@ dialog.janela[open]{animation:surge .3s ease}
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
     </article>
     
-    <article class="peca" data-cat="3" data-id="5" data-nome="Placa com borda trabalhada" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/5.jpg">
+    <article class="peca" data-cat="4" data-id="25" data-nome="Coração gravado frente e verso" data-desc="Corrente personalizada" data-catnome="Correntes personalizadas" data-pers="1" data-foto="fotos/25.jpg">
+      <button class="foto" type="button" aria-label="Ver Coração gravado frente e verso de perto">
+        <img src="fotos/25.jpg" alt="Coração gravado frente e verso" loading="lazy">
+        
+      </button>
+      <h3>Coração gravado frente e verso</h3>
+      <p>Corrente personalizada</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Personalizar</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="23" data-nome="Estrela de Davi vazada" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/23.jpg">
+      <button class="foto" type="button" aria-label="Ver Estrela de Davi vazada de perto">
+        <img src="fotos/23.jpg" alt="Estrela de Davi vazada" loading="lazy">
+        
+      </button>
+      <h3>Estrela de Davi vazada</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="21" data-nome="Crucifixo" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/21.jpg">
+      <button class="foto" type="button" aria-label="Ver Crucifixo de perto">
+        <img src="fotos/21.jpg" alt="Crucifixo" loading="lazy">
+        
+      </button>
+      <h3>Crucifixo</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="22" data-nome="Medalha estrela de Davi" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/22.jpg">
+      <button class="foto" type="button" aria-label="Ver Medalha estrela de Davi de perto">
+        <img src="fotos/22.jpg" alt="Medalha estrela de Davi" loading="lazy">
+        
+      </button>
+      <h3>Medalha estrela de Davi</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="18" data-nome="Ponto de luz" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/18.jpg">
+      <button class="foto" type="button" aria-label="Ver Ponto de luz de perto">
+        <img src="fotos/18.jpg" alt="Ponto de luz" loading="lazy">
+        
+      </button>
+      <h3>Ponto de luz</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="19" data-nome="Ferradura com cavalo" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/19.jpg">
+      <button class="foto" type="button" aria-label="Ver Ferradura com cavalo de perto">
+        <img src="fotos/19.jpg" alt="Ferradura com cavalo" loading="lazy">
+        
+      </button>
+      <h3>Ferradura com cavalo</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="16" data-nome="Medalha redonda" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/16.jpg">
+      <button class="foto" type="button" aria-label="Ver Medalha redonda de perto">
+        <img src="fotos/16.jpg" alt="Medalha redonda" loading="lazy">
+        
+      </button>
+      <h3>Medalha redonda</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="17" data-nome="Cruz vazada com face de Cristo" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/17.jpg">
+      <button class="foto" type="button" aria-label="Ver Cruz vazada com face de Cristo de perto">
+        <img src="fotos/17.jpg" alt="Cruz vazada com face de Cristo" loading="lazy">
+        
+      </button>
+      <h3>Cruz vazada com face de Cristo</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="15" data-nome="Placa com borda trabalhada" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/15.jpg">
       <button class="foto" type="button" aria-label="Ver Placa com borda trabalhada de perto">
-        <img src="fotos/5.jpg" alt="Placa com borda trabalhada" loading="lazy">
+        <img src="fotos/15.jpg" alt="Placa com borda trabalhada" loading="lazy">
         
       </button>
       <h3>Placa com borda trabalhada</h3>
@@ -240,9 +350,9 @@ dialog.janela[open]{animation:surge .3s ease}
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
-    <article class="peca" data-cat="3" data-id="4" data-nome="Placa clássica" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/4.jpg">
+    <article class="peca" data-cat="3" data-id="14" data-nome="Placa clássica" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/14.jpg">
       <button class="foto" type="button" aria-label="Ver Placa clássica de perto">
-        <img src="fotos/4.jpg" alt="Placa clássica" loading="lazy">
+        <img src="fotos/14.jpg" alt="Placa clássica" loading="lazy">
         
       </button>
       <h3>Placa clássica</h3>
@@ -250,9 +360,19 @@ dialog.janela[open]{animation:surge .3s ease}
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
-    <article class="peca" data-cat="3" data-id="3" data-nome="Coração" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/3.jpg">
+    <article class="peca" data-cat="3" data-id="12" data-nome="Placa retangular" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/12.jpg">
+      <button class="foto" type="button" aria-label="Ver Placa retangular de perto">
+        <img src="fotos/12.jpg" alt="Placa retangular" loading="lazy">
+        
+      </button>
+      <h3>Placa retangular</h3>
+      <p>Pingente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="3" data-id="13" data-nome="Coração" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/13.jpg">
       <button class="foto" type="button" aria-label="Ver Coração de perto">
-        <img src="fotos/3.jpg" alt="Coração" loading="lazy">
+        <img src="fotos/13.jpg" alt="Coração" loading="lazy">
         
       </button>
       <h3>Coração</h3>
@@ -260,13 +380,63 @@ dialog.janela[open]{animation:surge .3s ease}
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
-    <article class="peca" data-cat="3" data-id="2" data-nome="Placa retangular" data-desc="Pingente" data-catnome="Pingentes" data-pers="0" data-foto="fotos/2.jpg">
-      <button class="foto" type="button" aria-label="Ver Placa retangular de perto">
-        <img src="fotos/2.jpg" alt="Placa retangular" loading="lazy">
+    <article class="peca" data-cat="2" data-id="10" data-nome="Pulseira bizantina" data-desc="Pulseira" data-catnome="Pulseiras" data-pers="0" data-foto="fotos/10.jpg">
+      <button class="foto" type="button" aria-label="Ver Pulseira bizantina de perto">
+        <img src="fotos/10.jpg" alt="Pulseira bizantina" loading="lazy">
         
       </button>
-      <h3>Placa retangular</h3>
-      <p>Pingente</p>
+      <h3>Pulseira bizantina</h3>
+      <p>Pulseira</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="9" data-nome="Escapulário estrela de Davi" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/9.jpg">
+      <button class="foto" type="button" aria-label="Ver Escapulário estrela de Davi de perto">
+        <img src="fotos/9.jpg" alt="Escapulário estrela de Davi" loading="lazy">
+        
+      </button>
+      <h3>Escapulário estrela de Davi</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="8" data-nome="Kit cartier com cruz e pulseira grumet" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/8.jpg">
+      <button class="foto" type="button" aria-label="Ver Kit cartier com cruz e pulseira grumet de perto">
+        <img src="fotos/8.jpg" alt="Kit cartier com cruz e pulseira grumet" loading="lazy">
+        
+      </button>
+      <h3>Kit cartier com cruz e pulseira grumet</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="6" data-nome="Corrente bizantina com cruz" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/6.jpg">
+      <button class="foto" type="button" aria-label="Ver Corrente bizantina com cruz de perto">
+        <img src="fotos/6.jpg" alt="Corrente bizantina com cruz" loading="lazy">
+        
+      </button>
+      <h3>Corrente bizantina com cruz</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="7" data-nome="Escapulário veneziana" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/7.jpg">
+      <button class="foto" type="button" aria-label="Ver Escapulário veneziana de perto">
+        <img src="fotos/7.jpg" alt="Escapulário veneziana" loading="lazy">
+        
+      </button>
+      <h3>Escapulário veneziana</h3>
+      <p>Corrente</p>
+      <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
+    </article>
+    
+    <article class="peca" data-cat="1" data-id="4" data-nome="Conjunto piastrine com cruz" data-desc="Corrente" data-catnome="Correntes" data-pers="0" data-foto="fotos/4.jpg">
+      <button class="foto" type="button" aria-label="Ver Conjunto piastrine com cruz de perto">
+        <img src="fotos/4.jpg" alt="Conjunto piastrine com cruz" loading="lazy">
+        
+      </button>
+      <h3>Conjunto piastrine com cruz</h3>
+      <p>Corrente</p>
       <button class="quero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Quero este</button>
     </article>
     
