@@ -43,14 +43,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
 
 /* abertura */
-.abertura{position:relative;text-align:center;padding:clamp(36px,7vw,80px) 0 clamp(40px,6vw,70px);overflow:hidden}
+.abertura{position:relative;text-align:center;padding:clamp(26px,4vw,40px) 0 clamp(30px,4vw,44px);overflow:hidden}
 .abertura::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(ellipse at 50% 35%,rgba(212,174,104,.16),transparent 60%);pointer-events:none}
-.logo-box{position:relative;width:min(400px,78vw);margin:0 auto;overflow:hidden}
+.logo-box{position:relative;width:min(170px,40vw);margin:0 auto;overflow:hidden}
+.logo-box img{width:100%;height:auto}
 
 .logo-box::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,200,.35) 50%,transparent 65%);transform:translateX(-120%);animation:brilho 2.6s .5s ease-out forwards;mix-blend-mode:screen;pointer-events:none}
 @keyframes brilho{to{transform:translateX(120%)}}
-.abertura p{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--suave);margin-top:18px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:26px;padding:14px 30px;font-size:15px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:#1A1306;background:var(--gradiente);background-size:200% 100%;border-radius:2px;transition:background-position .5s}
+.abertura p{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,22px);color:var(--suave);margin-top:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:14px 30px;font-size:15px;font-weight:400;letter-spacing:.04em;text-decoration:none;color:#1A1306;background:var(--gradiente);background-size:200% 100%;border-radius:2px;transition:background-position .5s}
 .cta:hover{background-position:100% 0}
 .cta.linha{background:none;color:var(--ouro-claro);border:1px solid var(--ouro)}
 .cta.linha:hover{background:rgba(212,174,104,.1)}
