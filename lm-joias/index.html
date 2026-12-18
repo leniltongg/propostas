@@ -58,9 +58,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* categorias */
 .barra{position:sticky;top:62px;z-index:20;background:rgba(1,1,1,.94);backdrop-filter:blur(8px);border-block:1px solid var(--linha)}
-.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0;justify-content:center}
-.abas::-webkit-scrollbar{display:none}
-.aba{flex:none;padding:9px 18px;font-size:15px;color:var(--suave);border:1px solid transparent;border-radius:999px;white-space:nowrap;transition:color .2s,border-color .2s}
+.abas{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;justify-content:center}
+.peca[hidden],.vazio[hidden]{display:none}
+.aba{padding:9px 18px;font-size:15px;color:var(--suave);border:1px solid transparent;border-radius:999px;white-space:nowrap;transition:color .2s,border-color .2s}
 .aba small{font-size:12px;opacity:.7;margin-left:4px}
 .aba:hover{color:var(--texto)}
 .aba[aria-pressed="true"]{color:var(--ouro-claro);border-color:var(--ouro)}
@@ -129,7 +129,9 @@ dialog.janela[open]{animation:surge .3s ease}
 @media (max-width:960px){.grade{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:720px){
   .topo a.rede span{display:none}
-  .abas{justify-content:flex-start}
+  .barra{position:static}
+  .abas{gap:6px}
+  .aba{padding:8px 14px;font-size:14px;border-color:rgba(212,174,104,.18)}
   .grade{grid-template-columns:repeat(2,1fr);gap:26px 14px}
   .peca h3{font-size:19px}
   .promessas ul{grid-template-columns:repeat(2,1fr);row-gap:28px}
